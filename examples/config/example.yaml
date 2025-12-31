@@ -1,0 +1,124 @@
+# NISTBartender Example Configuration
+# Converted from example.xml
+
+# Input/Output
+input_directory: ./examples/input
+output_directory: ./examples/barcode_analysis
+output_file_label: example
+
+# FASTQ Files
+forward_fastq_files:
+  - forward_example.fastq.gz
+reverse_fastq_files:
+  - reverse_example.fastq.gz
+
+# Read Length
+read_length: 150
+max_parse_reads: 5000000  # 0 = unlimited
+
+# UMI Tags
+forward_umi_length: [8]
+reverse_umi_length: [8]
+
+# Sample Multiplexing Tags
+forward_multi_tags:
+  - sequence: CGTGTATCTT
+    id: A
+  - sequence: ATTCATTGCA
+    id: B
+  - sequence: TCCTTCATAG
+    id: C
+  - sequence: GAATGCACGA
+    id: D
+  - sequence: GGAATTGTTC
+    id: E
+  - sequence: CCGGACCACA
+    id: F
+  - sequence: GACTTAGAAG
+    id: G
+  - sequence: TCTAGTCTTC
+    id: H
+
+reverse_multi_tags:
+  - sequence: TAGAGTTGGA
+    id: "1"
+  - sequence: AGAGCACTAG
+    id: "2"
+  - sequence: ACTCTACAGG
+    id: "3"
+  - sequence: CGGTGACACC
+    id: "4"
+  - sequence: GCGTTGGTAT
+    id: "5"
+  - sequence: TGTGCTAACA
+    id: "6"
+  - sequence: CCAGAAGTAA
+    id: "7"
+  - sequence: CTTATACCTG
+    id: "8"
+  - sequence: ACTAGAACTT
+    id: "9"
+  - sequence: TTAGGCTTAC
+    id: "10"
+  - sequence: TATCATGAGA
+    id: "11"
+  - sequence: CTCACACAAG
+    id: "12"
+
+extra_multi_tags: []  # Non-combinatorial pairs
+
+# Multi-tag Flanking Sequences (extracted from sequence annotation)
+forward_multi_flank: CATCGGTGAGCCCGGGCTGTCGGCGT  # After forward multi-tags
+reverse_multi_flank: CCTCTACGCCGGACGCATCGTGCGGCCGCCCGGGCCACCG  # After reverse multi-tags
+multi_flank_length: 4
+multi_tag_flank_errors: 1  # 0 or 1
+
+# Lineage Tags
+forward_lintag_length: [35, 37, 41]  # min-nominal-max
+reverse_lintag_length: [35, 37, 41]
+
+# Pre-generated regex patterns (or will be auto-generated)
+forward_lintag_regex: "((GGCGT|.GCGT|G.CGT|GG.GT|GGC.T|GGCG.).{37,41}?(ATATG|.TATG|A.ATG|AT.TG|ATA.G|ATAT.))|((GGCGT|.GCGT|G.CGT|GG.GT|GGC.T|GGCG.).{35,36}(ATATG|.TATG|A.ATG|AT.TG|ATA.G|ATAT.))"
+reverse_lintag_regex: "((CACCG|.ACCG|C.CCG|CA.CG|CAC.G|CACC.).{37,41}?(AGCGT|.GCGT|A.CGT|AG.GT|AGC.T|AGCG.))|((CACCG|.ACCG|C.CCG|CA.CG|CAC.G|CACC.).{35,36}(AGCGT|.GCGT|A.CGT|AG.GT|AGC.T|AGCG.))"
+
+lintag_flank_length: 5
+lintag_flank_errors: 1
+
+# Spacers (between multi-tags and lineage tags)
+forward_spacer_length: [0]
+reverse_spacer_length: [0]
+spacer_ins_rate: 5.0
+spacer_del_rate: 5.0
+
+# Auto-regex Parameters
+regex_ins_rate: 12.0
+regex_del_rate: 6.0
+ignore_single_const: true
+
+# Quality Control
+min_quality_score: 30.0
+
+# Multi-tag Matching
+multi_tag_error_rate: 30.0  # percentage
+n_weight: half  # ignore, half, or full
+
+# Parsing
+parsing_threads: 3
+
+# Clustering Parameters
+cluster_cutoff_frequency: 1
+max_cluster_distance: 4
+cluster_seed_length: 5
+cluster_seed_step: 1
+cluster_merge_threshold: 8.0
+threads_for_clustering: 64
+auto_merge_substrings: true
+indel_prob: "0.0004,0.00003"
+
+# Spike-ins
+spikein_merge_threshold: 1000000000
+spikein_merge_distance: 0
+spike_in_barcodes: []
+
+# Sorting/Trimming
+sorted_barcode_threshold: 1

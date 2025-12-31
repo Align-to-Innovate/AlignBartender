@@ -1,0 +1,21 @@
+# Include bartender-1.1 source and binaries
+recursive-include bartender-1.1 *.cpp *.h *.hpp
+include bartender-1.1/Makefile
+include bartender-1.1/LICENSE
+include bartender-1.1/README.md
+include bartender-1.1/bartender_single
+include bartender-1.1/bartender_extractor
+include bartender-1.1/bartender_combiner
+include bartender-1.1/bartender_single_com
+include bartender-1.1/bartender_extractor_com
+include bartender-1.1/bartender_combiner_com
+
+# Include documentation
+include README.md
+include ../LICENSE.md
+
+# Include examples (they're outside python/ dir, so reference from parent)
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude *.so
+global-exclude *.o
