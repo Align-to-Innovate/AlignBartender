@@ -354,3 +354,8 @@ MigrationBackup/
 
 # example analysis output
 examples/barcode_analysis/
+python/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
