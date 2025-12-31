@@ -1,0 +1,262 @@
+# NISTBartender Configuration - FULL DATASET
+# NovaSeq run: TF_2025_10_06_EKDL250032636-1A_2375GHLT3_L1
+# Forward: 85GB (1.6B reads), Reverse: 82GB
+
+# Input/Output Directories
+input_directory: ./raw_data
+output_directory: ./barcode_analysis_full
+output_file_label: 2025-08-18_NovaSeq
+
+# FASTQ Files (gzipped) - FULL FILES
+forward_fastq_files:
+  - TF_2025_10_06_EKDL250032636-1A_2375GHLT3_L1_1.fq.gz
+reverse_fastq_files:
+  - TF_2025_10_06_EKDL250032636-1A_2375GHLT3_L1_2.fq.gz
+
+# Read Parameters
+read_length: 150
+max_parse_reads: 0  # 0 = process all reads (~1.6 billion)
+
+# UMI Tags (8 bases at start and end)
+forward_umi_length: [8]
+reverse_umi_length: [8]
+
+# Forward Multi-tags (Sample barcodes)
+forward_multi_tags:
+  - "CGTGTATCTT, A"
+  - "ATTCATTGCA, B"
+  - "TCCTTCATAG, C"
+  - "GAATGCACGA, D"
+  - "GGAATTGTTC, E"
+  - "CCGGACCACA, F"
+  - "GACTTAGAAG, G"
+  - "TCTAGTCTTC, H"
+
+# Reverse Multi-tags (Sample barcodes)
+reverse_multi_tags:
+  - "TAGAGTTGGA, 1"
+  - "AGAGCACTAG, 2"
+  - "ACTCTACAGG, 3"
+  - "CGGTGACACC, 4"
+  - "GCGTTGGTAT, 5"
+  - "TGTGCTAACA, 6"
+  - "CCAGAAGTAA, 7"
+  - "CTTATACCTG, 8"
+  - "ACTAGAACTT, 9"
+  - "TTAGGCTTAC, 10"
+  - "TATCATGAGA, 11"
+  - "CTCACACAAG, 12"
+
+# Extra Multi-tags (non-combinatorial pairs)
+extra_multi_tags: []
+
+# Multi-tag Flanking Sequences
+forward_multi_flank: ""
+reverse_multi_flank: ""
+
+# Multi-tag Matching Parameters
+multi_tag_error_rate: 30  # 30% error rate allowed
+multi_flank_length: 4
+multi_tag_flank_error: 1
+n_weight: "half"
+
+# Lineage Tag Lengths [min, nominal, max]
+forward_lintag_length: [31, 33, 37]
+reverse_lintag_length: [31, 33, 37]
+
+# Lineage Tag Flanking Sequences
+lintag_flank_length: 5
+lintag_flank_error: 1
+
+# Lineage Tag Regex Patterns
+forward_lintag_regex: "((GTCAC|.TCAC|G.CAC|GT.AC|GTC.C|GTCA.).{33,37}?(GTAGG|.TAGG|G.AGG|GT.GG|GTA.G|GTAG.))|((GTCAC|.TCAC|G.CAC|GT.AC|GTC.C|GTCA.).{31,32}(GTAGG|.TAGG|G.AGG|GT.GG|GTA.G|GTAG.))"
+reverse_lintag_regex: "((AGATG|.GATG|A.ATG|AG.TG|AGA.G|AGAT.).{33,37}?(TCCTA|.CCTA|T.CTA|TC.TA|TCC.A|TCCT.))|((AGATG|.GATG|A.ATG|AG.TG|AGA.G|AGAT.).{31,32}(TCCTA|.CCTA|T.CTA|TC.TA|TCC.A|TCCT.))"
+
+# Regex Error Rates
+regex_deletion_rate: 6
+regex_insertion_rate: 12
+
+# Spacer Error Rates
+spacer_deletion_rate: 5
+spacer_insertion_rate: 5
+
+# Quality Filtering
+min_quality_score: 30.0
+
+# Processing Parameters - OPTIMIZED FOR LARGE DATASET
+parsing_threads: 8  # Increase for faster processing
+use_multiprocessing: true  # Keep false for now (not fully implemented)
+batch_size: 10000
+
+# Clustering Parameters - PRODUCTION SETTINGS
+cluster_cutoff_frequency: 100  # Minimum reads per cluster (updated from AWS command)
+max_cluster_distance: 3  # Max edit distance for clustering
+cluster_merge_threshold: -1  # Disable merge test (-1 = no statistical test)
+cluster_seed_length: 5
+cluster_seed_step: 1
+threads_for_clustering: 12  # Match your CPU core count (AWS uses 64)
+
+# Indel Probabilities for Cluster Merging
+indel_probabilities: [0.0004, 0.00003]
+auto_merge_substrings: true
+
+# Sorting/De-jackpotting Parameters
+sorted_barcode_threshold: 100  # Minimum total count for final output
+
+# Spike-in Parameters
+spikein_merge_threshold: 10000000
+spikein_merge_distance: 4
+ignore_single_const: true
+
+# Sample IDs (96-well plate: A1-H12)
+sample_ids:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  - A7
+  - A8
+  - A9
+  - A10
+  - A11
+  - A12
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - B7
+  - B8
+  - B9
+  - B10
+  - B11
+  - B12
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7
+  - C8
+  - C9
+  - C10
+  - C11
+  - C12
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  - D8
+  - D9
+  - D10
+  - D11
+  - D12
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  - E7
+  - E8
+  - E9
+  - E10
+  - E11
+  - E12
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  - G7
+  - G8
+  - G9
+  - G10
+  - G11
+  - G12
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
+  - H9
+  - H10
+  - H11
+  - H12
+
+# Forward Spike-in Sequences (24 sequences)
+forward_spikein:
+  - GGCGAATGGTCTGGTGAGCTTCGGATACGAATA
+  - ACTCTCCGGTGTACTGACCTAACCAAGTGTAAC
+  - AGCCTACGGTCGAGATTAGTGGTGTGAGCTCTG
+  - CTTGTCAGCATGTCTCTAGTTCAGAGGACTCTC
+  - AGCGAATCCATACCATACGAAGCGTCTTGATTG
+  - GGCGAACACAGGCGTTCGGAGTTGAGATCTTAG
+  - CGACAAGACTAGGCTGAAGATAAGAACTGAACT
+  - TGACAGTCCTATCCTCCTGAGCGCTTCTGTCAG
+  - TTGGTATAGATCGGAGAGCTCTCGATTACTAGA
+  - AGTCTGATCTGAGCATCGCAAGAGTTATGTAAC
+  - CTACATTACAGAAGAACAGAAGTCAGGAGTGAG
+  - ATTGATTCGTAATGTTGACAAGTGATCCGATTA
+  - CGGCAACTGAGTACACGACTAGCCTGTAGTTAG
+  - TAGGAGGAGATCTGAGTCCTCACCTCAGCAACA
+  - TGCGTGTGGACTCGATGTGTTGAGTGTGCTAGT
+  - TAGCAGAAGTGATGAGCGGATTCGTCAAGTAGT
+  - AGTGTATTGTCTTGATTCCTCAGCAGAGCATCC
+  - ACGCAACTCTAATGACAAGAAGTGATACGTGCT
+  - CTTCATTCCATAGGTACTGATTACACTCGTCAA
+  - CTAGTTAAGTAATGTAACGTTGAGTTCTCTTAC
+  - GTGCTAGTGAAGCGTCTTGTCTACACTACTCGC
+  - GCACTGTGGTACTGTTGAGTAGACATGTCATAG
+  - AGTGTCTTGTCAAGAACACTAACGACTCCACTC
+  - CGGCTTCAGTGTGCTCAACTGATGTTGTCACCG
+
+# Reverse Spike-in Sequences (24 sequences)
+reverse_spikein:
+  - CGGTCTTATCACGTCGGTTGGAGAGCTAACAGC
+  - GTATGTAATGTACACGGTACCACAGCGGTGGAA
+  - GGAACTATAGAGCTCGCAAGGTATCGATTCGTC
+  - GTCTCAGCTGAAGAGGCCAGATTACTTCTGACC
+  - TTGACAGCACTCCTCAATAGGCCTCCTCTCTTC
+  - GTCTCGTTAGAGAAGAAGTCGATTGCGGTGCGT
+  - TGTAGGATTCGCTAGTGCAGTGATCGTCTCCAG
+  - AAGTCGACTGGACACGTCAGCGTTCTCAACCGC
+  - GATTGTCTAGCCGTCATAACGCCTCTGTTGGCG
+  - CGCTGCAGTCTTAACTCAACCGCACTCCACGGA
+  - GCATGGCTTGCCTAGTGTTGACCAGATGTGTCT
+  - GAGTCTGTTGCCGTCTACTGAGCTGCGGTCTTG
+  - GGATCTCCTCGGTTGCCTACGAGTCTCAACACT
+  - CGGTCAGAAGGCTAGACATGCAATGACCAGTAA
+  - GGCACAATTGCCGTCCTGTCGTTAGCATAGGTA
+  - CATTGCGGAGCGTTCGGCTCGCATCTGCTCGAC
+  - CCGTCTGCTCTGAAGGCATGAGTACTCTAGTAT
+  - GCCTCATATGGAATGGTTAGTTCAGGTATCGAA
+  - CAGAGGAGACGACTGTCGAGCTAACATCTCCGT
+  - CCATCTGCAGGCTTCACCAGATATCCAGTCACT
+  - TGGACTTCTGGCTACTGTTGTGATGCAGTCTGT
+  - ATCTGGATACGAATCTCTACTCGACCTCTCTAG
+  - ATGTCGTGAGGCTACTATAGTCTACGCGTGACT
+  - CGTTGACCTCACATGGTATGCGTTCTCGTGCTC

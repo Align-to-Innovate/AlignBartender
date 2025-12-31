@@ -1,0 +1,97 @@
+# NISTBartender Test Configuration
+# Simple test with small FASTQ files (forward_test.fastq and reverse_test.fastq)
+# NOTE: Paths are relative to repository root
+
+# Input/Output
+input_directory: ./examples/input
+output_directory: ./examples/test_output
+output_file_label: test_run
+
+# FASTQ Files (using uncompressed test files)
+forward_fastq_files:
+  - forward_test.fastq
+reverse_fastq_files:
+  - reverse_test.fastq
+
+# Read Length
+read_length: 150
+max_parse_reads: 100  # Small number for testing (file has ~14 reads)
+
+# UMI Tags (8 bases before multi-tag)
+forward_umi_length: [8]
+reverse_umi_length: [8]
+
+# Sample Multiplexing Tags (from example.yaml - note: reads may have extra bases before tags)
+forward_multi_tags:
+  - sequence: CGTGTATCTT
+    id: A
+  - sequence: ATTCATTGCA
+    id: B
+  - sequence: TCCTTCATAG
+    id: C
+  - sequence: GAATGCACGA
+    id: D
+  - sequence: GGAATTGTTC
+    id: E
+
+reverse_multi_tags:
+  - sequence: TAGAGTTGGA
+    id: "1"
+  - sequence: AGAGCACTAG
+    id: "2"
+  - sequence: ACTCTACAGG
+    id: "3"
+  - sequence: CGGTGACACC
+    id: "4"
+  - sequence: GCGTTGGTAT
+    id: "5"
+
+extra_multi_tags: []
+
+# Multi-tag Flanking Sequences (found in actual reads)
+forward_multi_flank: CATCTGTGAGCCCTGGCTGTCGGCGT
+reverse_multi_flank: CCTCTACGCCGGCCTCATCGTGCGTCCGCCCGGGCCACCG
+multi_flank_length: 5
+multi_tag_flank_errors: 2  # Allow more errors for testing
+
+# Lineage Tags
+forward_lintag_length: [35, 37, 41]
+reverse_lintag_length: [35, 37, 41]
+
+# Regex patterns for lineage tags (from example.yaml)
+forward_lintag_regex: "((GGCGT|.GCGT|G.CGT|GG.GT|GGC.T|GGCG.).{37,41}?(ATATG|.TATG|A.ATG|AT.TG|ATA.G|ATAT.))|((GGCGT|.GCGT|G.CGT|GG.GT|GGC.T|GGCG.).{35,36}(ATATG|.TATG|A.ATG|AT.TG|ATA.G|ATAT.))"
+reverse_lintag_regex: "((CACCG|.ACCG|C.CCG|CA.CG|CAC.G|CACC.).{37,41}?(AGCGT|.GCGT|A.CGT|AG.GT|AGC.T|AGCG.))|((CACCG|.ACCG|C.CCG|CA.CG|CAC.G|CACC.).{35,36}(AGCGT|.GCGT|A.CGT|AG.GT|AGC.T|AGCG.))"
+
+lintag_flank_length: 5
+lintag_flank_errors: 1
+
+# Spacers
+forward_spacer_length: [0]
+reverse_spacer_length: [0]
+spacer_ins_rate: 5.0
+spacer_del_rate: 5.0
+
+# Auto-regex Parameters
+regex_ins_rate: 12.0
+regex_del_rate: 6.0
+ignore_single_const: true
+
+# Quality Control
+min_quality_score: 30.0
+multi_tag_error_rate: 30.0
+multi_tag_n_weight: FULL
+multi_tag_use_hamming: true
+
+# Processing
+parsing_threads: 2
+use_multiprocessing: true  # True parallelism (bypasses Python GIL for ~2-3x speedup)
+batch_size: 5  # Small batches for test data (only 10 reads total)
+cluster_cutoff_frequency: 1    # Low threshold for testing (only 10 reads total)
+sorted_barcode_threshold: 1  # Low threshold for testing
+
+# Sample IDs (from forward × reverse multi-tag combinations)
+sample_ids: [A1, A2, A3, A4, A5, B1, B2, B3, B4, B5, C1, C2, C3, C4, C5, D1, D2, D3, D4, D5, E1, E2, E3, E4, E5]
+
+# Indel Probabilities for Cluster Merging
+indel_probabilities: [0.05, 0.01, 0.001]
+auto_merge_substrings: true

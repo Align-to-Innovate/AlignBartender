@@ -1,0 +1,2 @@
+[console_scripts]
+bartender = nist_bartender.cli:cli
